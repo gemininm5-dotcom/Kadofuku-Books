@@ -3,1345 +3,431 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>門福 直久 | Kadofuku Books</title>
+  <title>Kadofuku Books｜暮らしのネット防犯とお金の「まず読む本」</title>
+  <meta name="description" content="門福直久の個人出版社Kadofuku Books。パスキー、フィッシング、パスワード、フリーWi-Fiなど暮らしのネット防犯と、株・税金などお金の本を、専門用語なしでやさしく解説するKindle書籍を出版しています。全冊Kindle+読み放題対象。">
+  <meta property="og:title" content="Kadofuku Books｜暮らしのネット防犯とお金の「まず読む本」">
+  <meta property="og:description" content="スマホとお金の不安を、専門用語なしでほどく。門福直久のKindle書籍一覧。全冊Kindle+読み放題対象。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kadofuku-books.pages.dev/">
+  <meta property="og:image" content="https://kadofuku-books.pages.dev/images/logo.jpg">
+  <meta name="twitter:card" content="summary">
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EW2WDE6012"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-EW2WDE6012');
+    function trackAmazonClick(bookId, bookTitle) {
+      gtag('event', 'amazon_click', { book_id: bookId, book_title: bookTitle });
+    }
   </script>
 
   <style>
-    /* =========================
-       全体設定
-    ========================= */
-
+    /* Design plan (frontend-design skill, 2026-12-11):
+       題材=個人出版社の書棚。色: 墨紺#22384c / 深紺#182a3a / 朱橙#b94e12 / 紙白#f5f6f7 / 罫線#d8dee3 / 出版茶#7a5c38
+       書体: 見出し=明朝（出版物らしさ）、本文=ゴシック（読みやすさ）。大胆さはヒーローの「本の帯」一手に絞り、
+       カードの影・浮上・ピル型バッジ等の定型装飾は削る。 */
     :root {
-      --primary-color: #2c3e50;
-      --accent-color: #e67e22;
-      --bg-color: #f8f9fa;
+      --primary-color: #22384c;
+      --primary-deep: #182a3a;
+      --accent-color: #b94e12;
+      --bg-color: #f5f6f7;
       --card-bg: #ffffff;
-      --text-color: #333333;
-      --text-sub: #666666;
-      --publisher-color: #8a6a45;
+      --text-color: #2b2f33;
+      --text-sub: #525d66;
+      --rule-color: #d8dee3;
+      --publisher-color: #7a5c38;
+      --font-serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+      --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", Meiryo, sans-serif;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family:
-        "Helvetica Neue",
-        Arial,
-        "Hiragino Kaku Gothic ProN",
-        "Hiragino Sans",
-        Meiryo,
-        sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      line-height: 1.7;
+      font-family: var(--font-sans);
+      background-color: var(--bg-color); color: var(--text-color); line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-
-    a {
-      text-decoration: none;
-      color: inherit;
+    a { text-decoration: none; color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-color); outline-offset: 3px; border-radius: 2px;
     }
-
-    /* =========================
-       ヘッダー
-    ========================= */
-
-    header {
-      background-color: var(--primary-color);
-      color: #fff;
-      padding: 45px 20px;
+    header { background-color: var(--primary-color); color: #fff; padding: 42px 20px 36px; }
+    .header-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+    .logo { width: 84px; height: 84px; object-fit: contain; border-radius: 3px; background-color: #fff; padding: 5px; flex-shrink: 0; }
+    .header-text h1 { font-family: var(--font-serif); font-weight: 600; font-size: 1.9rem; margin-bottom: 6px; letter-spacing: 0.08em; }
+    .header-text p { font-size: 0.92rem; color: #c9d4dd; }
+    nav { background-color: var(--primary-deep); }
+    .nav-inner { max-width: 1000px; margin: 0 auto; padding: 11px 20px; display: flex; gap: 26px; flex-wrap: wrap; }
+    .nav-inner a { color: #c9d4dd; font-size: 0.9rem; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+    .nav-inner a:hover { color: #fff; border-bottom-color: var(--accent-color); }
+    /* ヒーロー: 本の「帯」。左寄せの大きな明朝＋背表紙のような縦罫 */
+    .hero { background-color: #fff; border-bottom: 1px solid var(--rule-color); }
+    .hero-inner { max-width: 1000px; margin: 0 auto; padding: 52px 20px 48px; }
+    .hero-inner .hero-lead {
+      font-family: var(--font-serif); font-weight: 600; font-size: 1.72rem; color: var(--primary-color);
+      line-height: 1.55; letter-spacing: 0.02em; max-width: 22em;
+      border-left: 6px solid var(--accent-color); padding-left: 20px; margin-bottom: 16px;
     }
-
-    .header-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
-
-    .logo {
-      width: 90px;
-      height: 90px;
-      object-fit: contain;
-      border-radius: 10px;
-      background-color: #fff;
-      padding: 5px;
-      flex-shrink: 0;
-    }
-
-    .header-text {
-      text-align: left;
-    }
-
-    .header-text h1 {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
-    }
-
-    .header-text p {
-      font-size: 0.95rem;
-      color: #d7dde1;
-    }
-
-    /* =========================
-       メインコンテンツ
-    ========================= */
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 50px 20px;
-    }
-
-    section {
-      margin-bottom: 65px;
-    }
-
+    .hero-inner .hero-sub { color: var(--text-sub); margin: 0 0 26px 26px; max-width: 38em; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-left: 26px; }
+    .btn-hero { display: inline-block; background-color: var(--primary-color); color: #fff; padding: 11px 22px; border-radius: 3px; font-weight: bold; font-size: 0.95rem; }
+    .btn-hero:hover { background-color: var(--primary-deep); }
+    .btn-hero.sub { background-color: #fff; color: var(--primary-color); border: 1px solid var(--primary-color); padding: 10px 21px; }
+    .btn-hero.sub:hover { background-color: #eef2f5; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 54px 20px; }
+    section { margin-bottom: 68px; }
     .section-title {
-      font-size: 1.5rem;
-      border-bottom: 2px solid var(--primary-color);
-      padding-bottom: 8px;
-      margin-bottom: 30px;
-      color: var(--primary-color);
+      font-family: var(--font-serif); font-weight: 600; font-size: 1.45rem; letter-spacing: 0.04em;
+      border-bottom: 1px solid #b9c5ce; padding-bottom: 10px; margin-bottom: 30px; color: var(--primary-color);
     }
-
-    .section-lead {
-      color: var(--text-sub);
-      margin-top: -15px;
-      margin-bottom: 25px;
-      font-size: 0.92rem;
-    }
-
-    /* =========================
-       書籍ギャラリー
-    ========================= */
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-    }
-
-    .book-card {
-      background-color: var(--card-bg);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .book-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    /* =========================
-       書影
-    ========================= */
-
-    .book-cover {
-      width: 100%;
-      height: 360px;
-      background-color: #eee;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .book-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background-color: #fff;
-    }
-
-    /* =========================
-       Coming Soon
-    ========================= */
-
-    .coming-soon-cover {
-      height: 100%;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      background:
-        linear-gradient(135deg, #edf1f3 0%, #f8f9fa 100%);
-      color: var(--primary-color);
-      text-align: center;
-      padding: 25px;
-    }
-
-    .coming-soon-cover .coming-label {
-      font-size: 1.65rem;
-      font-weight: bold;
-      letter-spacing: 0.12em;
-      margin-bottom: 8px;
-    }
-
-    .coming-soon-cover .coming-sub {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-    }
-
-    /* =========================
-       書籍情報
-    ========================= */
-
-    .book-info {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
+    .section-lead { color: var(--text-sub); margin-top: -14px; margin-bottom: 26px; font-size: 0.92rem; max-width: 44em; }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+    /* カードは影で浮かせず、罫線と「棚板」で書棚らしく */
+    .book-card { background-color: var(--card-bg); border: 1px solid var(--rule-color); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+    .book-card:hover { border-color: #aebcc6; }
+    .book-cover { width: 100%; height: 360px; background-color: #eceff1; border-bottom: 3px solid #cfd8de; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .book-cover img { width: 100%; height: 100%; object-fit: contain; background-color: #fff; }
+    .book-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
     .book-tag {
-      display: inline-block;
-      background-color: #eef2f5;
-      color: var(--primary-color);
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-      align-self: flex-start;
+      display: inline-block; color: var(--text-sub); font-size: 0.72rem; letter-spacing: 0.08em;
+      border-left: 3px solid var(--accent-color); padding-left: 8px; margin-bottom: 12px; align-self: flex-start; line-height: 1.5;
     }
-
-    .publisher-card .book-tag {
-      background-color: #f2ece5;
-      color: var(--publisher-color);
+    .publisher-card .book-tag { border-left-color: var(--publisher-color); }
+    .book-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.12rem; margin-bottom: 8px; line-height: 1.55; letter-spacing: 0.01em; }
+    .book-author { font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px; }
+    .book-description { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 16px; flex-grow: 1; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { font-size: 0.72rem; font-weight: bold; padding: 2px 8px; border-radius: 2px; line-height: 1.6; }
+    .badge-ku { background-color: #eef5ee; color: #256b2e; border: 1px solid #b9d4ba; }
+    .badge-pb { background-color: #fdf1e4; color: #9a4a08; border: 1px solid #ecc9a3; }
+    .btn-amazon { display: block; text-align: center; background-color: var(--accent-color); color: #fff; padding: 11px 0; border-radius: 3px; font-weight: bold; font-size: 0.95rem; }
+    .btn-amazon:hover { background-color: #a3440e; }
+    .column-card { background-color: var(--card-bg); border: 1px solid var(--rule-color); border-radius: 3px; padding: 24px; margin-bottom: 20px; }
+    .column-date { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .column-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.12rem; color: var(--primary-color); margin-bottom: 8px; line-height: 1.55; }
+    .column-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .column-excerpt { font-size: 0.9rem; color: var(--text-sub); }
+    .publisher-section .section-title { border-bottom-color: #c9b797; color: var(--publisher-color); }
+    .publisher-intro { background-color: #faf7f1; border-left: 4px solid var(--publisher-color); padding: 18px 20px; margin-bottom: 30px; color: #5d4f3d; font-size: 0.92rem; }
+    .profile-box { background-color: var(--card-bg); border: 1px solid var(--rule-color); padding: 30px; border-radius: 3px; }
+    .profile-box p { margin-bottom: 15px; max-width: 42em; }
+    .profile-box p:last-child { margin-bottom: 0; }
+    footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--rule-color); color: var(--text-sub); font-size: 0.85rem; letter-spacing: 0.04em; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
     }
-
-    .book-title {
-      font-size: 1.15rem;
-      font-weight: bold;
-      margin-bottom: 8px;
-      line-height: 1.5;
-    }
-
-    .book-author {
-      font-size: 0.85rem;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-    }
-
-    .book-description {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      margin-bottom: 20px;
-      flex-grow: 1;
-    }
-
-    /* =========================
-       Amazonボタン
-    ========================= */
-
-    .btn-amazon {
-      display: block;
-      text-align: center;
-      background-color: var(--accent-color);
-      color: #fff;
-      padding: 11px 0;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      transition: opacity 0.2s;
-    }
-
-    .btn-amazon:hover {
-      opacity: 0.9;
-    }
-
-    .btn-coming {
-      display: block;
-      text-align: center;
-      background-color: #d9dee2;
-      color: #68727a;
-      padding: 11px 0;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: default;
-    }
-
-    /* =========================
-       Kadofuku Books 出版書籍紹介
-    ========================= */
-
-    .publisher-section {
-      padding-top: 5px;
-    }
-
-    .publisher-section .section-title {
-      border-bottom-color: var(--publisher-color);
-      color: var(--publisher-color);
-    }
-
-    .publisher-intro {
-      background-color: #fffaf5;
-      border-left: 4px solid var(--publisher-color);
-      padding: 18px 20px;
-      margin-bottom: 30px;
-      color: #66584c;
-      font-size: 0.92rem;
-    }
-
-    /* =========================
-       プロフィール
-    ========================= */
-
-    .profile-box {
-      background-color: var(--card-bg);
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .profile-box p {
-      margin-bottom: 15px;
-    }
-
-    .profile-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* =========================
-       フッター
-    ========================= */
-
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      background-color: #e9ecef;
-      color: var(--text-sub);
-      font-size: 0.85rem;
-    }
-
-    /* =========================
-       スマートフォン
-    ========================= */
-
     @media (max-width: 600px) {
-      header {
-        padding: 35px 18px;
-      }
-
-      .header-inner {
-        justify-content: flex-start;
-        gap: 15px;
-      }
-
-      .logo {
-        width: 70px;
-        height: 70px;
-      }
-
-      .header-text h1 {
-        font-size: 1.35rem;
-      }
-
-      .header-text p {
-        font-size: 0.8rem;
-      }
-
-      .container {
-        padding: 40px 15px;
-      }
-
-      .section-title {
-        font-size: 1.3rem;
-      }
-
-      .book-cover {
-        height: 330px;
-      }
-
-      .profile-box {
-        padding: 22px;
-      }
+      header { padding: 32px 18px 28px; }
+      .header-inner { gap: 15px; }
+      .logo { width: 66px; height: 66px; }
+      .header-text h1 { font-size: 1.4rem; }
+      .header-text p { font-size: 0.8rem; }
+      .hero-inner { padding: 38px 18px 36px; }
+      .hero-inner .hero-lead { font-size: 1.32rem; padding-left: 14px; }
+      .hero-inner .hero-sub { margin-left: 20px; }
+      .hero-buttons { margin-left: 20px; }
+      .container { padding: 42px 15px; }
+      .section-title { font-size: 1.28rem; }
+      .book-cover { height: 330px; }
+      .profile-box { padding: 22px; }
     }
   </style>
 </head>
-
 <body>
-
-  <!-- =========================
-       ヘッダー
-  ========================== -->
 
   <header>
     <div class="header-inner">
-
-      <img
-        src="images/logo.jpg"
-        alt="Kadofuku Books ロゴ"
-        class="logo"
-      >
-
+      <img src="images/logo.jpg" alt="Kadofuku Books ロゴ" class="logo">
       <div class="header-text">
         <h1>門福 直久</h1>
-
-        <p>
-          日常の気づきや、人生をほんのり豊かにする本を
-          Kindleで出版しています。
-        </p>
+        <p>日常の気づきや、人生をほんのり豊かにする本をKindleで出版しています。</p>
       </div>
-
     </div>
   </header>
 
+  <nav>
+    <div class="nav-inner">
+      <a href="#recommend">おすすめ・新刊</a>
+      <a href="#series">暮らしのネット防犯シリーズ</a>
+      <a href="#money">お金・投資</a>
+      <a href="#essay">エッセイ・暮らし</a>
+      <a href="#column">コラム</a>
+      <a href="#profile">著者について</a>
+    </div>
+  </nav>
 
-  <!-- =========================
-       メイン
-  ========================== -->
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-lead">暮らしのネット防犯と、お金の「まず読む本」を出している個人出版社です。</p>
+      <p class="hero-sub">スマホとお金の不安を、専門用語なしでほどきます。全冊Kindle+読み放題対象です。</p>
+      <div class="hero-buttons">
+        <a href="#series" class="btn-hero">暮らしのネット防犯シリーズを見る</a>
+        <a href="#recommend" class="btn-hero sub">おすすめ・新刊を見る</a>
+      </div>
+    </div>
+  </div>
 
   <main class="container">
 
-
-    <!-- =========================
-         出版書籍
-    ========================== -->
-
-    <section>
-
-      <h2 class="section-title">
-        出版書籍
-      </h2>
-
+    <section id="recommend">
+      <h2 class="section-title">おすすめ・新刊</h2>
       <div class="book-grid">
-
-
-        <!-- =====================
-             1冊目
-        ====================== -->
-
         <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book1.jpeg"
-              alt="サクッと読めて、くすっと笑える!? 人生をほんのり豊かにする厳選豆知識15選"
-            >
-          </div>
-
+          <div class="book-cover"><img src="images/book4.jpeg" alt="「パスキー」って何？と思ったらまず読む本 不正ログインとフィッシングに強い、新しいログインのしくみと始め方" loading="lazy"></div>
           <div class="book-info">
-
-            <span class="book-tag">
-              豆知識・雑学
-            </span>
-
-            <h3 class="book-title">
-              サクッと読めて、くすっと笑える!?
-              人生をほんのり豊かにする厳選豆知識15選
-            </h3>
-
-            <p class="book-description">
-              「こんなことにも名前があったのか！」と
-              驚くような、身近な現象を集めた豆知識集。
-              15の用語を、それぞれ解説や由来、
-              会話例とともに、ちょっとしたユーモアを
-              交えて紹介しています。
-              日常を少し面白くし、
-              人生をほんのり豊かにする一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0FLX56Z3Q"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book1', '厳選豆知識15選')"
-            >
-              Amazonで見る
-            </a>
-
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">「パスキー」って何？と思ったらまず読む本 不正ログインとフィッシングに強い、新しいログインのしくみと始め方</h3>
+            
+            <p class="book-description">「パスキーを作成しますか？」と聞かれて、なんとなく「あとで」を押していませんか？ パスキーは、パスワードの代わりに指紋・顔認証・PINでログインできる新しい仕組みです。なぜパスワードは盗まれるのか、偽サイトではパスキーが使えない理由、Google・Microsoft・iPhoneでの作り方、機種変更や端末をなくしたときの対処まで。ITの専門知識がなくても読める「まず読む」一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HP7Z44CB" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book4', '「パスキー」って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
           </div>
-
         </article>
-
-
-        <!-- =====================
-             2冊目
-        ====================== -->
-
         <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book2.jpeg"
-              alt="心が晴れるスカイルネス習慣"
-            >
-          </div>
-
+          <div class="book-cover"><img src="images/book7.jpeg" alt="年末調整って何？と思ったらまず読む本 会社員なら知っておきたい税金とお金の基礎知識" loading="lazy"></div>
           <div class="book-info">
-
-            <span class="book-tag">
-              ライフスタイル・心の習慣
-            </span>
-
-            <h3 class="book-title">
-              心が晴れるスカイルネス習慣
-            </h3>
-
-            <p class="book-description">
-              毎日ほんの2分、空を見上げるだけ。
-              「空を見る瞑想＝スカイルネス」をテーマに、
-              日常の中で簡単にできる心のリセット法を、
-              やさしいエッセイと実践ヒントで綴った一冊です。
-              悩みすぎてしまうとき、
-              自信をなくしたとき、
-              孤独を感じるとき。
-              空を見上げる習慣から、
-              「心に風が通る」感覚を届けます。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0FSCVJLNB"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book2', 'スカイルネス習慣')"
-            >
-              Amazonで見る
-            </a>
-
+            <span class="book-tag">お金・税金</span>
+            <h3 class="book-title">年末調整って何？と思ったらまず読む本 会社員なら知っておきたい税金とお金の基礎知識</h3>
+            
+            <p class="book-description">毎年なんとなく出している年末調整の書類を「1年分の所得税の答え合わせ」として読み解き、扶養控除や源泉徴収票の見方から確定申告が必要な人、2026年の「178万円の壁」まで、会社員の税金のしくみを一本の流れでまとめた一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HQWV4XT2" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book7', '年末調整って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
           </div>
-
         </article>
-
-
-        <!-- =====================
-             3冊目
-        ====================== -->
-
         <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book3.jpeg"
-              alt="0歳のきみへ: いつか成長したきみへ、お父さんからの手紙"
-            >
-          </div>
-
+          <div class="book-cover"><img src="images/book13.jpeg" alt="「ログインしたままって安全なの？」と思ったらまず読む本 ログイン維持の仕組みと、スマホ・パソコンで見直すべき設定" loading="lazy"></div>
           <div class="book-info">
-
-            <span class="book-tag">
-              エッセイ・子育て
-            </span>
-
-            <h3 class="book-title">
-              0歳のきみへ
-              いつか成長したきみへ、お父さんからの手紙
-            </h3>
-
-            <p class="book-description">
-              娘が0歳の今しか書けない、父から娘への手紙。
-              生まれた瞬間の産声、初めての寝返り、
-              くしゃっとはじける笑顔。
-              生後11ヶ月の娘を育てる父親が、
-              「この気持ちを忘れたくない」という思いから綴った
-              手紙形式のエッセイです。
-              「きみを育てているつもりで、お父さんもきみに育てられている」
-              ──そんな気づきに満ちた、
-              父から子への年に一冊のラブレター、その第一巻です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HJ16XC8T"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book3', '0歳のきみへ')"
-            >
-              Amazonで見る
-            </a>
-
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">「ログインしたままって安全なの？」と思ったらまず読む本 ログイン維持の仕組みと、スマホ・パソコンで見直すべき設定</h3>
+            
+            <p class="book-description">ログアウト、最後にしたのはいつですか。ログインしたままの仕組みをテーマパークの再入場スタンプにたとえてやさしく説明し、「お金が動くか」「ほかのアカウントの鍵になっているか」「その端末を誰が触れるか」の3つの物差しで、そのままでいいものと見直すものを仕分けます。ログイン中の端末一覧の見方や、今日やる5つのことまで、図解12点でまとめました。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HTMVS67J" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book13', '「ログインしたままって安全なの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
           </div>
-
         </article>
-
-
-        <!-- =====================
-             4冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book4.jpeg"
-              alt="「パスキー」って何？と思ったらまず読む本: 不正ログインとフィッシングに強い、新しいログインのしくみと始め方"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              「パスキー」って何？と思ったらまず読む本
-              不正ログインとフィッシングに強い、新しいログインのしくみと始め方
-            </h3>
-
-            <p class="book-description">
-              「パスキーを作成しますか？」と聞かれて、
-              なんとなく「あとで」を押していませんか？
-              パスキーは、パスワードの代わりに
-              指紋・顔認証・PINでログインできる新しい仕組みです。
-              なぜパスワードは盗まれるのか、
-              偽サイトではパスキーが使えない理由、
-              Google・Microsoft・iPhoneでの作り方、
-              機種変更や端末をなくしたときの対処まで。
-              ITの専門知識がなくても読める「まず読む」一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HP7Z44CB"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book4', 'パスキーって何？')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             5冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book5.jpeg"
-              alt="その情報漏洩、放置しますか？: 何もしなかった人の末路と、あなたが今すべきこと"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              その情報漏洩、放置しますか？
-              何もしなかった人の末路と、あなたが今すべきこと
-            </h3>
-
-            <p class="book-description">
-              「個人情報流出に関するお詫び」のメール、
-              読んで閉じていませんか？
-              漏洩そのものは防げなくても、「放置」は防げます。
-              前半は、漏洩の通知をすべて「あとで」にした
-              ある会社員の物語。後半では、漏れた情報の種類ごとに
-              やるべきことと、最初に守るべきアカウント、
-              偽メールや詐欺電話の確かめ方を解説します。
-              今夜やるべき3つを最初の1ページにまとめた、
-              ITに詳しくない方でも読める一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HPMK114K"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book5', 'その情報漏洩、放置しますか？')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             6冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book6.jpeg"
-              alt="なぜ、買った株は下がり、売った株は上がるのか: 個人投資家を苦しめる、投資判断の皮肉"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              お金・投資
-            </span>
-
-            <h3 class="book-title">
-              なぜ、買った株は下がり、売った株は上がるのか
-              個人投資家を苦しめる、投資判断の皮肉
-            </h3>
-
-            <p class="book-description">
-              買った株が下がり、売った株が上がる――その「皮肉」を
-              くり返す会社員の1年間の物語と、行動ファイナンスの研
-              究にもとづく解説を交互に読みながら、「また、こうなっ
-              た」を防ぐ仕組みを身につける一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HQV3MFPV"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book6', 'なぜ株は下がり上がるのか')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             7冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book7.jpeg"
-              alt="年末調整って何？と思ったらまず読む本: 会社員なら知っておきたい税金とお金の基礎知識"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              お金・税金
-            </span>
-
-            <h3 class="book-title">
-              年末調整って何？と思ったらまず読む本
-              会社員なら知っておきたい税金とお金の基礎知識
-            </h3>
-
-            <p class="book-description">
-              毎年なんとなく出している年末調整の書類を「1年分の所
-              得税の答え合わせ」として読み解き、扶養控除や源泉徴収
-              票の見方から確定申告が必要な人、2026年の「178
-              万円の壁」まで、会社員の税金のしくみを一本の流れでま
-              とめた一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HQWV4XT2"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book7', '年末調整って何？')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             8冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book8.jpeg"
-              alt="「フリーWi-Fiって危ないの？」と思ったらまず読む本: 怖がりすぎず、油断しない。外出先のスマホ・パソコンを守る新常識"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              「フリーWi-Fiって危ないの？」と思ったらまず読む本
-              怖がりすぎず、油断しない。外出先のスマホ・パソコンを守る新常識
-            </h3>
-
-            <p class="book-description">
-              「このWi-
-              Fi、つないで大丈夫？」と迷ったことはありませんか。
-              フリーWi-Fiで本当に危ないのは「つなぐこと」では
-              なく、偽物につながされて自分から入力してしまう場面で
-              す。
-              仕組みから、偽Wi-Fi・自動接続・QRコードの貼り
-              替えといった外出先の危険、スマホとパソコンで今日から
-              できる設定までを、図とたとえでやさしくまとめました。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HRLB1ZKP"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book8', 'フリーWi-Fiって危ないの？')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             9冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book9.jpeg"
-              alt="フィッシング詐欺に遭いました。: 100万円奪われた会社員の、誰にも言えなかった5年間"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              フィッシング詐欺に遭いました。
-              100万円奪われた会社員の、誰にも言えなかった5年間
-            </h3>
-
-            <p class="book-description">
-              「怪しいメールなんて、見ればわかる」。
-              そう思っていた会社員が、疲れた金曜の夜、口座を守るつ
-              もりで100万円を失いました。
-              何をタップしたのか、気づいた朝に何をしたのか、お金は
-              戻ったのか。
-              実際の手口と公的機関の資料をもとにした失敗談から、入
-              力してしまった直後の「最初の60分」と、家族でできる
-              8つの対策までをまとめました。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HSCLNV46"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book9', 'フィッシング詐欺に遭いました。')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             10冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book10.jpeg"
-              alt="「クレジットカードはどうして不正利用されるの？」と思ったらまず読む本: 身に覚えのない請求が来る前に知っておきたい、手口・補償・守り方"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              「クレジットカードはどうして不正利用されるの？」と思ったらまず読む本
-              身に覚えのない請求が来る前に知っておきたい、手口・補償・守り方
-            </h3>
-
-            <p class="book-description">
-              カードは財布の中にあるのに、身に覚えのない請求が届く
-              ――いまの不正利用の大半は、カードではなく「番号」が
-              盗まれて起きています。
-              番号が漏れる5つの経路から、補償を受けるための「60
-              日」の意味、今日スマホで済ませられる7つの守り方、請
-              求を見つけたときの手順までを、図とともにやさしくまと
-              めた一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HSK39YTQ"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book10', 'クレジットカード不正利用')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             11冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book11.jpeg"
-              alt="パスワードを使い回しているあなたが、まず読む本: 全部変えなくていい。大事な順に直す、30分のパスワード整理"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              パスワードを使い回しているあなたが、まず読む本
-              全部変えなくていい。大事な順に直す、30分のパスワード整理
-            </h3>
-
-            <p class="book-description">
-              パスワード、使い回していませんか。
-              悪いとわかっていても、全部変えるのは面倒――。
-              本書は「全部変えなくていい」を合言葉に、メール、お金
-              、買い物と大事な順に、30分で直す手順をまとめました
-              。
-              使い回しが危ない本当の理由から、スマホとブラウザに覚
-              えさせるしくみ、漏れたときの保険までを、使い回してい
-              た側の会社員がやさしく解説します。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HQ3PVF55"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book11', 'パスワード使い回し')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             12冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book12.jpeg"
-              alt="株価は、業績より期待で動く: PERとモメンタムで読む、高値づかみしない判断軸"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              お金・投資
-            </span>
-
-            <h3 class="book-title">
-              株価は、業績より期待で動く
-              PERとモメンタムで読む、高値づかみしない判断軸
-            </h3>
-
-            <p class="book-description">
-              決算は過去最高なのに、株価は5営業日で約4割下がった
-              ――。
-              株価を動かしているのは業績そのものより、PERやモメ
-              ンタムに表れる「市場の期待」です。
-              期待の高さを数字で測る方法、期待が冷え始める6つのサ
-              イン、そして「自分の時間軸で、その期待に乗っていいか
-              」を決めるチェックリストまで、高値づかみで致命傷を負
-              わないための判断軸を、図とともにまとめた一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HPTP25M3"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book12', '株価は、業績より期待で動く')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             13冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book13.jpeg"
-              alt="「ログインしたままって安全なの？」と思ったらまず読む本: ログイン維持の仕組みと、スマホ・パソコンで見直すべき設定"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              IT・セキュリティ
-            </span>
-
-            <h3 class="book-title">
-              「ログインしたままって安全なの？」と思ったらまず読む本
-              ログイン維持の仕組みと、スマホ・パソコンで見直すべき設定
-            </h3>
-
-            <p class="book-description">
-              ログアウト、最後にしたのはいつですか。
-              ログインしたままにしておくこと自体は、悪いことではあ
-              りません。
-              本書は、ログインしたままの仕組みをテーマパークの再入
-              場スタンプにたとえてやさしく説明し、「お金が動くか」
-              「ほかのアカウントの鍵になっているか」「その端末を誰
-              が触れるか」の3つの物差しで、そのままでいいものと見
-              直すものを仕分けます。
-              ログイン中の端末一覧の見方や、今日やる5つのことまで
-              、図解12点でまとめました。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HTMVS67J"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book13', 'ログインしたままって安全なの？')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- =====================
-             14冊目
-        ====================== -->
-
-        <article class="book-card">
-
-          <div class="book-cover">
-            <img
-              src="images/book14.jpeg"
-              alt="あなたの売買の向こう側で、株価を動かしている人たち: 個人投資家のための「株価のメタ認知学」"
-            >
-          </div>
-
-          <div class="book-info">
-
-            <span class="book-tag">
-              お金・投資
-            </span>
-
-            <h3 class="book-title">
-              あなたの売買の向こう側で、株価を動かしている人たち
-              個人投資家のための「株価のメタ認知学」
-            </h3>
-
-            <p class="book-description">
-              あなたが株を買った瞬間、その株を売った人がいます。
-              海外の運用会社、指数に合わせて動くファンド、年金、1
-              秒に何度も売買するコンピューター、追証で売らされる個
-              人――株価の向こう側には、まったく違う事情で売買する
-              人たちがいます。
-              「誰が、どんな事情で売買しているのか」を見抜き、自分
-              の売買を一段上から点検するための一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0HTX6LN1H"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('book14', '株価を動かしている人たち')"
-            >
-              Amazonで見る
-            </a>
-
-          </div>
-
-        </article>
-
-
       </div>
-
     </section>
 
+    <section id="series">
+      <h2 class="section-title">暮らしのネット防犯シリーズ</h2>
+      <p class="section-lead">スマホとアカウントの不安を、1テーマ1冊でほどくシリーズです。気になるテーマから、どの順番で読んでも大丈夫です。</p>
+      <div class="book-grid">
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book4.jpeg" alt="「パスキー」って何？と思ったらまず読む本 不正ログインとフィッシングに強い、新しいログインのしくみと始め方" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">「パスキー」って何？と思ったらまず読む本 不正ログインとフィッシングに強い、新しいログインのしくみと始め方</h3>
+            
+            <p class="book-description">「パスキーを作成しますか？」と聞かれて、なんとなく「あとで」を押していませんか？ パスキーは、パスワードの代わりに指紋・顔認証・PINでログインできる新しい仕組みです。なぜパスワードは盗まれるのか、偽サイトではパスキーが使えない理由、Google・Microsoft・iPhoneでの作り方、機種変更や端末をなくしたときの対処まで。ITの専門知識がなくても読める「まず読む」一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HP7Z44CB" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book4', '「パスキー」って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book11.jpeg" alt="パスワードを使い回しているあなたが、まず読む本 全部変えなくていい。大事な順に直す、30分のパスワード整理" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">パスワードを使い回しているあなたが、まず読む本 全部変えなくていい。大事な順に直す、30分のパスワード整理</h3>
+            
+            <p class="book-description">パスワード、使い回していませんか。悪いとわかっていても、全部変えるのは面倒――。本書は「全部変えなくていい」を合言葉に、メール、お金、買い物と大事な順に、30分で直す手順をまとめました。使い回しが危ない本当の理由から、スマホとブラウザに覚えさせるしくみ、漏れたときの保険までを、使い回していた側の会社員がやさしく解説します。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HQ3PVF55" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book11', 'パスワードを使い回しているあなたが、まず読む本')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book9.jpeg" alt="フィッシング詐欺に遭いました。 100万円奪われた会社員の、誰にも言えなかった5年間" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">フィッシング詐欺に遭いました。 100万円奪われた会社員の、誰にも言えなかった5年間</h3>
+            
+            <p class="book-description">「怪しいメールなんて、見ればわかる」。そう思っていた会社員が、疲れた金曜の夜、口座を守るつもりで100万円を失いました。何をタップしたのか、気づいた朝に何をしたのか、お金は戻ったのか。実際の手口と公的機関の資料をもとにした失敗談から、入力してしまった直後の「最初の60分」と、家族でできる8つの対策までをまとめました。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HSCLNV46" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book9', 'フィッシング詐欺に遭いました。')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book10.jpeg" alt="「クレジットカードはどうして不正利用されるの？」と思ったらまず読む本 身に覚えのない請求が来る前に知っておきたい、手口・補償・守り方" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">「クレジットカードはどうして不正利用されるの？」と思ったらまず読む本 身に覚えのない請求が来る前に知っておきたい、手口・補償・守り方</h3>
+            
+            <p class="book-description">カードは財布の中にあるのに、身に覚えのない請求が届く――いまの不正利用の大半は、カードではなく「番号」が盗まれて起きています。番号が漏れる5つの経路から、補償を受けるための「60日」の意味、今日スマホで済ませられる7つの守り方、請求を見つけたときの手順までを、図とともにやさしくまとめた一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HSK39YTQ" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book10', '「クレジットカードはどうして不正利用されるの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book8.jpeg" alt="「フリーWi-Fiって危ないの？」と思ったらまず読む本 怖がりすぎず、油断しない。外出先のスマホ・パソコンを守る新常識" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">「フリーWi-Fiって危ないの？」と思ったらまず読む本 怖がりすぎず、油断しない。外出先のスマホ・パソコンを守る新常識</h3>
+            
+            <p class="book-description">「このWi-Fi、つないで大丈夫？」と迷ったことはありませんか。フリーWi-Fiで本当に危ないのは「つなぐこと」ではなく、偽物につながされて自分から入力してしまう場面です。仕組みから、偽Wi-Fi・自動接続・QRコードの貼り替えといった外出先の危険、スマホとパソコンで今日からできる設定までを、図とたとえでやさしくまとめました。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HRLB1ZKP" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book8', '「フリーWi-Fiって危ないの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book5.jpeg" alt="その情報漏洩、放置しますか？ 何もしなかった人の末路と、あなたが今すべきこと" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">その情報漏洩、放置しますか？ 何もしなかった人の末路と、あなたが今すべきこと</h3>
+            
+            <p class="book-description">「個人情報流出に関するお詫び」のメール、読んで閉じていませんか？ 漏洩そのものは防げなくても、「放置」は防げます。前半は、漏洩の通知をすべて「あとで」にしたある会社員の物語。後半では、漏れた情報の種類ごとにやるべきことと、最初に守るべきアカウント、偽メールや詐欺電話の確かめ方を解説します。今夜やるべき3つを最初の1ページにまとめた、ITに詳しくない方でも読める一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HPMK114K" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book5', 'その情報漏洩、放置しますか？')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book13.jpeg" alt="「ログインしたままって安全なの？」と思ったらまず読む本 ログイン維持の仕組みと、スマホ・パソコンで見直すべき設定" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">暮らしのネット防犯シリーズ</span>
+            <h3 class="book-title">「ログインしたままって安全なの？」と思ったらまず読む本 ログイン維持の仕組みと、スマホ・パソコンで見直すべき設定</h3>
+            
+            <p class="book-description">ログアウト、最後にしたのはいつですか。ログインしたままの仕組みをテーマパークの再入場スタンプにたとえてやさしく説明し、「お金が動くか」「ほかのアカウントの鍵になっているか」「その端末を誰が触れるか」の3つの物差しで、そのままでいいものと見直すものを仕分けます。ログイン中の端末一覧の見方や、今日やる5つのことまで、図解12点でまとめました。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HTMVS67J" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book13', '「ログインしたままって安全なの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <!-- =========================
-         Kadofuku Books 出版書籍紹介
-    ========================== -->
+    <section id="money">
+      <h2 class="section-title">お金・投資</h2>
+      <div class="book-grid">
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book6.jpeg" alt="なぜ、買った株は下がり、売った株は上がるのか 個人投資家を苦しめる、投資判断の皮肉" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">お金・投資</span>
+            <h3 class="book-title">なぜ、買った株は下がり、売った株は上がるのか 個人投資家を苦しめる、投資判断の皮肉</h3>
+            
+            <p class="book-description">買った株が下がり、売った株が上がる――その「皮肉」をくり返す会社員の1年間の物語と、行動ファイナンスの研究にもとづく解説を交互に読みながら、「また、こうなった」を防ぐ仕組みを身につける一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HQV3MFPV" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book6', 'なぜ、買った株は下がり、売った株は上がるのか')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book12.jpeg" alt="株価は、業績より期待で動く PERとモメンタムで読む、高値づかみしない判断軸" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">お金・投資</span>
+            <h3 class="book-title">株価は、業績より期待で動く PERとモメンタムで読む、高値づかみしない判断軸</h3>
+            
+            <p class="book-description">決算は過去最高なのに、株価は5営業日で約4割下がった――。株価を動かしているのは業績そのものより、PERやモメンタムに表れる「市場の期待」です。期待の高さを数字で測る方法、期待が冷え始める6つのサイン、そして「自分の時間軸で、その期待に乗っていいか」を決めるチェックリストまで、高値づかみで致命傷を負わないための判断軸を、図とともにまとめた一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HPTP25M3" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book12', '株価は、業績より期待で動く')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book14.jpeg" alt="あなたの売買の向こう側で、株価を動かしている人たち 個人投資家のための「株価のメタ認知学」" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">お金・投資</span>
+            <h3 class="book-title">あなたの売買の向こう側で、株価を動かしている人たち 個人投資家のための「株価のメタ認知学」</h3>
+            
+            <p class="book-description">あなたが株を買った瞬間、その株を売った人がいます。海外の運用会社、指数に合わせて動くファンド、年金、1秒に何度も売買するコンピューター、追証で売らされる個人――株価の向こう側には、まったく違う事情で売買する人たちがいます。「誰が、どんな事情で売買しているのか」を見抜き、自分の売買を一段上から点検するための一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HTX6LN1H" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book14', 'あなたの売買の向こう側で、株価を動かしている人たち')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="essay">
+      <h2 class="section-title">エッセイ・暮らし</h2>
+      <div class="book-grid">
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book1.jpeg" alt="サクッと読めて、くすっと笑える!? 人生をほんのり豊かにする厳選豆知識15選" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">豆知識・雑学</span>
+            <h3 class="book-title">サクッと読めて、くすっと笑える!? 人生をほんのり豊かにする厳選豆知識15選</h3>
+            
+            <p class="book-description">「こんなことにも名前があったのか！」と驚くような、身近な現象を集めた豆知識集。15の用語を、それぞれ解説や由来、会話例とともに、ちょっとしたユーモアを交えて紹介しています。日常を少し面白くし、人生をほんのり豊かにする一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0FLX56Z3Q" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book1', 'サクッと読めて、くすっと笑える!?')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book2.jpeg" alt="心が晴れるスカイルネス習慣" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">ライフスタイル・心の習慣</span>
+            <h3 class="book-title">心が晴れるスカイルネス習慣</h3>
+            
+            <p class="book-description">毎日ほんの2分、空を見上げるだけ。「空を見る瞑想＝スカイルネス」をテーマに、日常の中で簡単にできる心のリセット法を、やさしいエッセイと実践ヒントで綴った一冊です。悩みすぎてしまうとき、自信をなくしたとき、孤独を感じるとき。空を見上げる習慣から、「心に風が通る」感覚を届けます。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0FSCVJLNB" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book2', '心が晴れるスカイルネス習慣')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><img src="images/book3.jpeg" alt="0歳のきみへ いつか成長したきみへ、お父さんからの手紙" loading="lazy"></div>
+          <div class="book-info">
+            <span class="book-tag">エッセイ・子育て</span>
+            <h3 class="book-title">0歳のきみへ いつか成長したきみへ、お父さんからの手紙</h3>
+            
+            <p class="book-description">娘が0歳の今しか書けない、父から娘への手紙。生まれた瞬間の産声、初めての寝返り、くしゃっとはじける笑顔。生後11ヶ月の娘を育てる父親が、「この気持ちを忘れたくない」という思いから綴った手紙形式のエッセイです。「きみを育てているつもりで、お父さんもきみに育てられている」──そんな気づきに満ちた、父から子への年に一冊のラブレター、その第一巻です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HJ16XC8T" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book3', '0歳のきみへ')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="column">
+      <h2 class="section-title">暮らしのネット防犯コラム</h2>
+      <p class="section-lead">ニュースで見かけた「不正ログイン」「フィッシング」の話題を、暮らしの言葉で解説します。</p>
+      <!-- 記事を追加したら、ここにカードを足してください。記事ページは column/ フォルダに置く想定です -->
+      <article class="column-card">
+        <p class="column-date">2026年12月11日</p>
+        <h3 class="column-title"><a href="column/weak-password.html">「数字だけのパスワード」が破られた日 ―― ヒロセ通商の不正ログインから考える</a></h3>
+        <p class="column-excerpt">推測しやすいパスワードを狙った攻撃で9口座に不正ログイン。なぜ弱いパスワードは破られるのか、そしてパスキーがなぜ効くのかを解説します。</p>
+      </article>
+    </section>
 
     <section class="publisher-section">
-
-      <h2 class="section-title">
-        Kadofuku Books 出版書籍紹介
-      </h2>
-
-      <p class="publisher-intro">
-        Kadofuku Booksから出版された、立山愛美さんの2冊をご紹介します。
-        妊娠・出産・子育ての日々に寄り添う、等身大のエッセイです。
-      </p>
-
-
+      <h2 class="section-title">Kadofuku Books 出版書籍紹介</h2>
+      <div class="publisher-intro">
+        Kadofuku Booksから出版された、立山愛美さんの2冊をご紹介します。妊娠・出産・子育ての日々に寄り添う、等身大のエッセイです。
+      </div>
       <div class="book-grid">
-
-
-        <!-- =====================
-             立山愛美 1冊目
-        ====================== -->
-
         <article class="book-card publisher-card">
-
-          <div class="book-cover">
-
-            <img
-              src="images/bookm1.jpg"
-              alt="怠惰なOL、産休中。なんだかんだ笑顔で過ごす妊婦エッセイ"
-            >
-
-          </div>
-
+          <div class="book-cover"><img src="images/bookm1.jpg" alt="怠惰なOL、産休中。 なんだかんだ笑顔で過ごす妊婦エッセイ" loading="lazy"></div>
           <div class="book-info">
-
-            <span class="book-tag">
-              妊娠・エッセイ
-            </span>
-
-            <h3 class="book-title">
-              怠惰なOL、産休中。
-              <br>
-              なんだかんだ笑顔で過ごす妊婦エッセイ
-            </h3>
-
-            <p class="book-author">
-              著者：立山愛美
-            </p>
-
-            <p class="book-description">
-              「怠惰なOL、産休中。」――タイトル通り、
-              基本的にぐうたらしながら過ごす妊婦生活。
-              朝はやたら眠く、四六時中何か食べたくなり、
-              突然不安に襲われる。
-              そんな情緒ジェットコースターの毎日を、
-              赤裸々に綴った妊婦エッセイです。
-              食欲と体重、理性と感情など、妊娠中ならではの
-              数々の戦いを、ユーモアを交えて描いています。
-              産休中のリアルな日々に、
-              ふっと笑えて、ちょっと自分を甘やかしたくなる一冊です。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0FVTYMFTK"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('bookm1', '怠惰なOL、産休中。')"
-            >
-              Amazonで見る
-            </a>
-
+            <span class="book-tag">妊娠・エッセイ</span>
+            <h3 class="book-title">怠惰なOL、産休中。 なんだかんだ笑顔で過ごす妊婦エッセイ</h3>
+            <p class="book-author">著者：立山愛美</p>
+            <p class="book-description">「怠惰なOL、産休中。」――タイトル通り、基本的にぐうたらしながら過ごす妊婦生活。朝はやたら眠く、四六時中何か食べたくなり、突然不安に襲われる。そんな情緒ジェットコースターの毎日を、赤裸々に綴った妊婦エッセイです。食欲と体重、理性と感情など、妊娠中ならではの数々の戦いを、ユーモアを交えて描いています。産休中のリアルな日々に、ふっと笑えて、ちょっと自分を甘やかしたくなる一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0FVTYMFTK" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('bookm1', '怠惰なOL、産休中。')">読み放題で読む（Amazon）</a>
           </div>
-
         </article>
-
-
-        <!-- =====================
-             立山愛美 2冊目
-        ====================== -->
-
         <article class="book-card publisher-card">
-
-          <div class="book-cover">
-
-            <img
-              src="images/bookm2.jpg"
-              alt="眠るあいだのこと"
-            >
-
-          </div>
-
+          <div class="book-cover"><img src="images/bookm2.jpg" alt="眠るあいだのこと" loading="lazy"></div>
           <div class="book-info">
-
-            <span class="book-tag">
-              育児・エッセイ
-            </span>
-
-            <h3 class="book-title">
-              眠るあいだのこと
-            </h3>
-
-            <p class="book-author">
-              著者：立山愛美
-            </p>
-
-            <p class="book-description">
-              赤ちゃんの泣き声に向き合う時間も、
-              抱きしめた腕の重さも、夜の静けさにふっとこぼれる
-              笑顔も――。
-              育児の日々は慌ただしく、思い通りにならないこと
-              ばかりなのに、何気ない瞬間が心に深く残っていきます。
-              泣いて、あやして、寄り添い、抱きしめながら、
-              親と子が少しずつ心の土台を耕していく。
-              そんなささやかな育児の場面を丁寧にまなざした随筆集です。
-              眠る前のひとときに読みたくなる、
-              やわらかく静かな言葉たちを綴っています。
-            </p>
-
-            <a
-              href="https://www.amazon.co.jp/dp/B0G6KP7FYP"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-amazon"
-              onclick="trackAmazonClick('bookm2', '眠るあいだのこと')"
-            >
-              Amazonで見る
-            </a>
-
+            <span class="book-tag">育児・エッセイ</span>
+            <h3 class="book-title">眠るあいだのこと</h3>
+            <p class="book-author">著者：立山愛美</p>
+            <p class="book-description">赤ちゃんの泣き声に向き合う時間も、抱きしめた腕の重さも、夜の静けさにふっとこぼれる笑顔も――。育児の日々は慌ただしく、思い通りにならないことばかりなのに、何気ない瞬間が心に深く残っていきます。泣いて、あやして、寄り添い、抱きしめながら、親と子が少しずつ心の土台を耕していく。そんなささやかな育児の場面を丁寧にまなざした随筆集です。眠る前のひとときに読みたくなる、やわらかく静かな言葉たちを綴っています。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0G6KP7FYP" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('bookm2', '眠るあいだのこと')">読み放題で読む（Amazon）</a>
           </div>
-
         </article>
-
-
       </div>
-
     </section>
 
-
-    <!-- =========================
-         著者プロフィール
-    ========================== -->
-
-    <section>
-
-      <h2 class="section-title">
-        著者プロフィール
-      </h2>
-
+    <section id="profile">
+      <h2 class="section-title">著者プロフィール</h2>
       <div class="profile-box">
-
-        <p>
-          <strong>門福 直久</strong>
-        </p>
-
-        <p>
-          日常の中にある小さな気づきや、
-          ちょっとした知識、心の持ち方などをテーマに
-          Kindle書籍を執筆・出版しています。
-        </p>
-
-        <p>
-          読んだ人が
-          「少し心が軽くなる」
-          「ちょっと誰かに話したくなる」
-          「新しいことを試してみたくなる」。
-          そんな本づくりを目指しています。
-        </p>
-
+        <p><strong>門福 直久</strong></p>
+        <p>日常の中にある小さな気づきや、ちょっとした知識、心の持ち方などをテーマにKindle書籍を執筆・出版しています。</p>
+        <p>読んだ人が「少し心が軽くなる」「ちょっと誰かに話したくなる」「新しいことを試してみたくなる」。そんな本づくりを目指しています。</p>
+        <!-- TODO: SNSリンク（X / note 等）とAmazon著者ページへのリンクをここに追加 -->
       </div>
-
     </section>
-
 
   </main>
 
-
-  <!-- =========================
-       フッター
-  ========================== -->
-
   <footer>
-
-    <p>
-      &copy; 2026 門福 直久 / Kadofuku Books.
-      All Rights Reserved.
-    </p>
-
+    <p>&copy; Kadofuku Books</p>
   </footer>
-
-
-  <!-- =========================
-       Amazonクリック計測
-  ========================== -->
-
-  <script>
-
-    function trackAmazonClick(bookNumber, bookTitle) {
-
-      gtag('event', 'amazon_click', {
-        book_number: bookNumber,
-        book_title: bookTitle
-      });
-
-    }
-
-  </script>
-
 
 </body>
 </html>
