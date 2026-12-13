@@ -114,6 +114,9 @@
     .profile-box { background-color: var(--card-bg); border: 1px solid var(--rule-color); padding: 30px; border-radius: 3px; }
     .profile-box p { margin-bottom: 15px; max-width: 42em; }
     .profile-box p:last-child { margin-bottom: 0; }
+    .profile-links a { color: var(--primary-color); font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+    .book-detail-link { display: inline-block; margin-top: 10px; font-size: 0.88rem; color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+    .cover-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: var(--font-serif); color: var(--primary-color); line-height: 1.6; background-color: #eceff1; }
     footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--rule-color); color: var(--text-sub); font-size: 0.85rem; letter-spacing: 0.04em; }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
@@ -183,6 +186,7 @@
             <p class="book-description">「パスキーを作成しますか？」と聞かれて、なんとなく「あとで」を押していませんか？ パスキーは、パスワードの代わりに指紋・顔認証・PINでログインできる新しい仕組みです。なぜパスワードは盗まれるのか、偽サイトではパスキーが使えない理由、Google・Microsoft・iPhoneでの作り方、機種変更や端末をなくしたときの対処まで。ITの専門知識がなくても読める「まず読む」一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HP7Z44CB" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book4', '「パスキー」って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/passkey.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -194,6 +198,7 @@
             <p class="book-description">毎年なんとなく出している年末調整の書類を「1年分の所得税の答え合わせ」として読み解き、扶養控除や源泉徴収票の見方から確定申告が必要な人、2026年の「178万円の壁」まで、会社員の税金のしくみを一本の流れでまとめた一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HQWV4XT2" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book7', '年末調整って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/nenmatsu-chousei.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -205,6 +210,29 @@
             <p class="book-description">ログアウト、最後にしたのはいつですか。ログインしたままの仕組みをテーマパークの再入場スタンプにたとえてやさしく説明し、「お金が動くか」「ほかのアカウントの鍵になっているか」「その端末を誰が触れるか」の3つの物差しで、そのままでいいものと見直すものを仕分けます。ログイン中の端末一覧の見方や、今日やる5つのことまで、図解12点でまとめました。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HTMVS67J" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book13', '「ログインしたままって安全なの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/login-session.html" class="book-detail-link">この本の詳しい紹介を見る</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><div class="cover-placeholder">「確定申告って何？」と思ったらまず読む本</div></div>
+          <div class="book-info">
+            <span class="book-tag">お金・税金</span>
+            <h3 class="book-title">「確定申告って何？」と思ったらまず読む本 </h3>
+            <p class="book-description">会社員でも、副業や医療費、ふるさと納税などで確定申告が必要になる場面があります。年末調整との違いから、申告が必要な人・した方が得な人、手続きの流れまでを、税金の基礎からやさしく解説する一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HVV89T9C" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('kakutei-shinkoku', '「確定申告って何？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/kakutei-shinkoku.html" class="book-detail-link">この本の詳しい紹介を見る</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><div class="cover-placeholder">「自転車の青切符って何？」と思ったらまず読む本</div></div>
+          <div class="book-info">
+            <span class="book-tag">交通・暮らし</span>
+            <h3 class="book-title">「自転車の青切符って何？」と思ったらまず読む本 16歳から対象。親子で確認したい交通ルールと反則金</h3>
+            <p class="book-description">自転車の交通違反に「青切符」が導入され、16歳から反則金の対象になります。どんな行為が対象になるのか、反則金はいくらか、子どもや家族と何を確認しておけばいいのかを、親子で読みながら確かめられる一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="https://www.amazon.co.jp/dp/B0HVK6X7DS" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('ao-kippu', '「自転車の青切符って何？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/ao-kippu.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
       </div>
@@ -223,6 +251,7 @@
             <p class="book-description">「パスキーを作成しますか？」と聞かれて、なんとなく「あとで」を押していませんか？ パスキーは、パスワードの代わりに指紋・顔認証・PINでログインできる新しい仕組みです。なぜパスワードは盗まれるのか、偽サイトではパスキーが使えない理由、Google・Microsoft・iPhoneでの作り方、機種変更や端末をなくしたときの対処まで。ITの専門知識がなくても読める「まず読む」一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HP7Z44CB" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book4', '「パスキー」って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/passkey.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -234,6 +263,7 @@
             <p class="book-description">パスワード、使い回していませんか。悪いとわかっていても、全部変えるのは面倒――。本書は「全部変えなくていい」を合言葉に、メール、お金、買い物と大事な順に、30分で直す手順をまとめました。使い回しが危ない本当の理由から、スマホとブラウザに覚えさせるしくみ、漏れたときの保険までを、使い回していた側の会社員がやさしく解説します。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HQ3PVF55" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book11', 'パスワードを使い回しているあなたが、まず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/password.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -245,6 +275,7 @@
             <p class="book-description">「怪しいメールなんて、見ればわかる」。そう思っていた会社員が、疲れた金曜の夜、口座を守るつもりで100万円を失いました。何をタップしたのか、気づいた朝に何をしたのか、お金は戻ったのか。実際の手口と公的機関の資料をもとにした失敗談から、入力してしまった直後の「最初の60分」と、家族でできる8つの対策までをまとめました。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HSCLNV46" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book9', 'フィッシング詐欺に遭いました。')">読み放題で読む（Amazon）</a>
+            <a href="books/phishing.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -256,6 +287,7 @@
             <p class="book-description">カードは財布の中にあるのに、身に覚えのない請求が届く――いまの不正利用の大半は、カードではなく「番号」が盗まれて起きています。番号が漏れる5つの経路から、補償を受けるための「60日」の意味、今日スマホで済ませられる7つの守り方、請求を見つけたときの手順までを、図とともにやさしくまとめた一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HSK39YTQ" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book10', '「クレジットカードはどうして不正利用されるの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/credit-card.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -267,6 +299,7 @@
             <p class="book-description">「このWi-Fi、つないで大丈夫？」と迷ったことはありませんか。フリーWi-Fiで本当に危ないのは「つなぐこと」ではなく、偽物につながされて自分から入力してしまう場面です。仕組みから、偽Wi-Fi・自動接続・QRコードの貼り替えといった外出先の危険、スマホとパソコンで今日からできる設定までを、図とたとえでやさしくまとめました。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HRLB1ZKP" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book8', '「フリーWi-Fiって危ないの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/free-wifi.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -278,6 +311,7 @@
             <p class="book-description">「個人情報流出に関するお詫び」のメール、読んで閉じていませんか？ 漏洩そのものは防げなくても、「放置」は防げます。前半は、漏洩の通知をすべて「あとで」にしたある会社員の物語。後半では、漏れた情報の種類ごとにやるべきことと、最初に守るべきアカウント、偽メールや詐欺電話の確かめ方を解説します。今夜やるべき3つを最初の1ページにまとめた、ITに詳しくない方でも読める一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HPMK114K" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book5', 'その情報漏洩、放置しますか？')">読み放題で読む（Amazon）</a>
+            <a href="books/information-leak.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -289,6 +323,7 @@
             <p class="book-description">ログアウト、最後にしたのはいつですか。ログインしたままの仕組みをテーマパークの再入場スタンプにたとえてやさしく説明し、「お金が動くか」「ほかのアカウントの鍵になっているか」「その端末を誰が触れるか」の3つの物差しで、そのままでいいものと見直すものを仕分けます。ログイン中の端末一覧の見方や、今日やる5つのことまで、図解12点でまとめました。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HTMVS67J" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book13', '「ログインしたままって安全なの？」と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+            <a href="books/login-session.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
       </div>
@@ -306,6 +341,7 @@
             <p class="book-description">買った株が下がり、売った株が上がる――その「皮肉」をくり返す会社員の1年間の物語と、行動ファイナンスの研究にもとづく解説を交互に読みながら、「また、こうなった」を防ぐ仕組みを身につける一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HQV3MFPV" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book6', 'なぜ、買った株は下がり、売った株は上がるのか')">読み放題で読む（Amazon）</a>
+            <a href="books/kabu-irony.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -317,6 +353,7 @@
             <p class="book-description">決算は過去最高なのに、株価は5営業日で約4割下がった――。株価を動かしているのは業績そのものより、PERやモメンタムに表れる「市場の期待」です。期待の高さを数字で測る方法、期待が冷え始める6つのサイン、そして「自分の時間軸で、その期待に乗っていいか」を決めるチェックリストまで、高値づかみで致命傷を負わないための判断軸を、図とともにまとめた一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HPTP25M3" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book12', '株価は、業績より期待で動く')">読み放題で読む（Amazon）</a>
+            <a href="books/kabuka-kitai.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
         <article class="book-card">
@@ -328,6 +365,7 @@
             <p class="book-description">あなたが株を買った瞬間、その株を売った人がいます。海外の運用会社、指数に合わせて動くファンド、年金、1秒に何度も売買するコンピューター、追証で売らされる個人――株価の向こう側には、まったく違う事情で売買する人たちがいます。「誰が、どんな事情で売買しているのか」を見抜き、自分の売買を一段上から点検するための一冊です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span><span class="badge badge-pb">ペーパーバックあり</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HTX6LN1H" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book14', 'あなたの売買の向こう側で、株価を動かしている人たち')">読み放題で読む（Amazon）</a>
+            <a href="books/baibai-mukougawa.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
       </div>
@@ -367,6 +405,16 @@
             <p class="book-description">娘が0歳の今しか書けない、父から娘への手紙。生まれた瞬間の産声、初めての寝返り、くしゃっとはじける笑顔。生後11ヶ月の娘を育てる父親が、「この気持ちを忘れたくない」という思いから綴った手紙形式のエッセイです。「きみを育てているつもりで、お父さんもきみに育てられている」──そんな気づきに満ちた、父から子への年に一冊のラブレター、その第一巻です。</p>
             <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
             <a href="https://www.amazon.co.jp/dp/B0HJ16XC8T" target="_blank" rel="noopener noreferrer" class="btn-amazon" onclick="trackAmazonClick('book3', '0歳のきみへ')">読み放題で読む（Amazon）</a>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-cover"><div class="cover-placeholder">ヘンな研究がすごい</div></div>
+          <div class="book-info">
+            <span class="book-tag">科学・雑学</span>
+            <h3 class="book-title">ヘンな研究がすごい</h3>
+            <p class="book-description">一見ヘンに見える研究の裏側にある、まじめな問いと発見を紹介する科学・雑学の一冊です。</p>
+            <div class="badges"><span class="badge badge-ku">Kindle+読み放題対象</span></div>
+            <a href="books/henna-kenkyu.html" class="book-detail-link">この本の詳しい紹介を見る</a>
           </div>
         </article>
       </div>
@@ -420,14 +468,18 @@
         <p><strong>門福 直久</strong></p>
         <p>日常の中にある小さな気づきや、ちょっとした知識、心の持ち方などをテーマにKindle書籍を執筆・出版しています。</p>
         <p>読んだ人が「少し心が軽くなる」「ちょっと誰かに話したくなる」「新しいことを試してみたくなる」。そんな本づくりを目指しています。</p>
-        <!-- TODO: SNSリンク（X / note 等）とAmazon著者ページへのリンクをここに追加 -->
+        <p class="profile-links">
+          <a href="https://note.com/kadofuku_naohisa" target="_blank" rel="noopener noreferrer">note</a>／
+          <a href="https://www.threads.com/@kadofuku_naohisa" target="_blank" rel="noopener noreferrer">Threads</a>／
+          <a href="https://www.instagram.com/kadofuku_naohisa/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </p>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <p>&copy; Kadofuku Books</p>
+    <p>&copy; Kadofuku Books　<a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">プライバシーポリシー</a></p>
   </footer>
 
 </body>
