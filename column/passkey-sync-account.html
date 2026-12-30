@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>パスキーを守るのは、同期元のアカウントです｜Kadofuku Books</title>
+  <meta name="description" content="パスキーは強くても、同期元のアカウントが破られれば影響は広がります。パスワード、2段階認証、サインイン端末、復旧用連絡先の4つを確認しましょう。">
+  <link rel="canonical" href="https://kadofuku-books.pages.dev/column/passkey-sync-account.html">
+  <meta property="og:title" content="パスキーを守るのは、同期元のアカウントです">
+  <meta property="og:description" content="パスキーは強くても、同期元のアカウントが破られれば影響は広がります。パスワード、2段階認証、サインイン端末、復旧用連絡先の4つを確認しましょう。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kadofuku-books.pages.dev/column/passkey-sync-account.html">
+  <meta property="og:image" content="https://kadofuku-books.pages.dev/images/logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EW2WDE6012"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-EW2WDE6012');
+    function trackAmazonClick(bookId, bookTitle) {
+      gtag('event', 'amazon_click', { book_id: bookId, book_title: bookTitle, from_page: 'column_passkey_sync_account' });
+    }
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"パスキーを守るのは、同期元のアカウントです","datePublished":"2026-12-30","author":{"@type":"Person","name":"門福 直久"},"publisher":{"@type":"Organization","name":"Kadofuku Books"},"mainEntityOfPage":"https://kadofuku-books.pages.dev/column/passkey-sync-account.html"}
+  </script>
+  <style>
+    :root{--primary:#22384c;--deep:#182a3a;--accent:#b94e12;--bg:#f5f6f7;--card:#fff;--text:#2b2f33;--sub:#525d66;--rule:#d8dee3;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.85;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    header{background:var(--primary);color:#fff;padding:28px 20px}
+    .header-inner,.container{max-width:820px;margin:0 auto}
+    .site-name{font-family:var(--serif);font-size:1.35rem;letter-spacing:.08em}
+    .site-sub{color:#c9d4dd;font-size:.88rem;margin-top:4px}
+    nav{background:var(--deep)}
+    .nav-inner{max-width:820px;margin:0 auto;padding:10px 20px;display:flex;gap:24px;flex-wrap:wrap}
+    .nav-inner a{color:#c9d4dd;font-size:.9rem}
+    .nav-inner a:hover{color:#fff}
+    .container{padding:48px 20px 64px}
+    .kicker{color:var(--accent);font-size:.82rem;font-weight:bold;letter-spacing:.12em;margin-bottom:12px}
+    h1{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.5;color:var(--primary);border-left:6px solid var(--accent);padding-left:20px;margin-bottom:14px}
+    .date{color:var(--sub);font-size:.88rem;margin:0 0 36px 26px}
+    article{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:36px}
+    article p{margin-bottom:1.4em}
+    article h2{font-family:var(--serif);font-size:1.3rem;color:var(--primary);border-bottom:1px solid #b9c5ce;padding-bottom:8px;margin:2em 0 1em}
+    .steps{margin:0 0 1.6em 1.4em}
+    .steps li{margin-bottom:.9em}
+    .source{font-size:.88rem;color:var(--sub);border-top:1px solid var(--rule);padding-top:16px;margin-top:2.4em}
+    .source a{text-decoration:underline;text-underline-offset:3px}
+    .related{margin-top:48px}
+    .related h2{font-family:var(--serif);font-size:1.35rem;color:var(--primary);border-bottom:1px solid #b9c5ce;padding-bottom:10px;margin-bottom:24px}
+    .book{display:flex;gap:20px;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:20px;margin-bottom:18px}
+    .book img{width:104px;height:156px;object-fit:contain;background:#fff;border-bottom:3px solid #cfd8de;flex-shrink:0}
+    .book h3{font-family:var(--serif);font-size:1.05rem;line-height:1.55;margin-bottom:8px}
+    .book p{color:var(--sub);font-size:.9rem;margin-bottom:14px}
+    .badge{display:inline-block;background:#eef5ee;color:#256b2e;border:1px solid #b9d4ba;font-size:.72rem;font-weight:bold;padding:2px 8px;border-radius:2px;margin-bottom:12px}
+    .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:bold;padding:9px 20px;border-radius:3px;font-size:.92rem}
+    .btn:hover{background:#a3440e}
+    .back{display:inline-block;margin-top:36px;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+    footer{text-align:center;padding:28px 20px;border-top:1px solid var(--rule);color:var(--sub);font-size:.85rem}
+    @media(max-width:600px){h1{font-size:1.45rem;padding-left:14px}.date{margin-left:20px}article{padding:24px 20px}.book{flex-direction:column}.book img{width:120px;height:180px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-name"><a href="../index.html">Kadofuku Books</a></p>
+      <p class="site-sub">暮らしのネット防犯と、お金の「まず読む本」</p>
+    </div>
+  </header>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html#recommend">おすすめ・新刊</a>
+      <a href="../index.html#series">暮らしのネット防犯シリーズ</a>
+      <a href="../index.html#column">コラム</a>
+      <a href="../index.html#profile">著者について</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <p class="kicker">暮らしのネット防犯コラム</p>
+    <h1>パスキーを守るのは、同期元のアカウントです</h1>
+    <p class="date">2026年12月30日　門福 直久</p>
+
+    <article>
+      <p>パスキーを設定したサービスが増えてくると、「これでログインは安全になった」と感じることがあります。実際、パスキーはパスワードのように文字を入力して渡すものではないため、偽サイトに誘導されても、入力した秘密をそのまま盗まれる形にはなりにくい仕組みです。</p>
+
+      <p>ただ、もう一つ見ておきたい場所があります。パスキーそのものではなく、パスキーを同期している先のアカウントです。今日は、その「同期元」を守る話をします。</p>
+
+      <h2>パスキーは、ほかの端末でも使えるように同期される</h2>
+
+      <p>スマホで作ったパスキーが、機種変更した新しいスマホや、同じアカウントでサインインしたほかの端末でも使えるのは、同期の仕組みがあるからです。</p>
+
+      <p>Appleでは、iCloudキーチェーンを使うと、パスワードやパスキーが承認済みのデバイスで自動入力できるようになります。iCloudキーチェーンを有効にするには、Apple Accountで2ファクタ認証が有効になっていることが前提です。</p>
+
+      <p>Googleでは、Googleパスワードマネージャーに保存したパスワードとパスキーを、同じGoogleアカウントでログインしているデバイスで使えます。</p>
+
+      <p>つまり、多くの人にとってパスキーは、スマホ1台の中だけにあるものではありません。Apple AccountやGoogleアカウントと結びついて、自分の端末のあいだを行き来できるようになっています。機種変更のときに助かるのは、この仕組みのおかげです。</p>
+
+      <h2>便利さの裏側で、同期元が「鍵束の置き場所」になる</h2>
+
+      <p>この便利さには、裏側もあります。同期元のアカウントは、たくさんの鍵をまとめて預かる「鍵束の置き場所」のような役割を持つようになります。</p>
+
+      <p>パスキー自体が破られたわけではなくても、同期元のアカウントが他人に使われてしまえば、その先にあるパスキーや保存したパスワードまで影響が広がるおそれがあります。守るべき場所が、個別のサービスから、その土台のアカウントへも広がった、ということです。</p>
+
+      <p>だからといって、パスキーをやめる必要はありません。パスキーの強さはそのままに、同期元のアカウントを同じくらい大事に守る。それが、これからのログインの守り方になります。</p>
+
+      <h2>同期元で確認したい4つのこと</h2>
+
+      <p><strong>1. パスワードを使い回していないか</strong></p>
+
+      <p>Apple AccountやGoogleアカウントのパスワードが、ほかのサービスと同じものになっていないか確認します。どこか1か所から漏れたパスワードで、同期元まで入られてしまう形を避けるためです。短いもの、推測されやすいものも、ここで直しておきます。</p>
+
+      <p><strong>2. 2段階認証（2ファクタ認証）がオンになっているか</strong></p>
+
+      <p>Apple Accountでは、2ファクタ認証がオンの場合、サインインにパスワードと6桁の確認コードが必要になります。確認コードは、信頼しているデバイスに表示されるか、関連付けられた電話番号に送られます。</p>
+
+      <p>Googleアカウントでも、2段階認証プロセスを有効にすると、パスワードが盗まれた場合に備えて、ログインに2つ目の手順が必要になります。</p>
+
+      <p>オンになっているかどうかを、設定画面で一度確かめておきましょう。身に覚えのない確認コードや承認の通知が来たときは、承認しないことも大切です。</p>
+
+      <p><strong>3. サインインしている端末に見覚えのないものがないか</strong></p>
+
+      <p>同期元のアカウントには、どの端末がサインインしているかを確認する場所があります。手放したスマホや、もう使っていないパソコン、見覚えのない端末が残っていたら、削除やログアウトをしておきます。</p>
+
+      <p>端末の一覧を見ることは、鍵束を預けている相手を確認することでもあります。ときどきで構いませんので、見直す習慣をつけておくと安心です。</p>
+
+      <p><strong>4. 復旧用の連絡先が、今も使えるものか</strong></p>
+
+      <p>パスワードを忘れたときや、新しい端末でサインインするときに使う電話番号やメールアドレスが、今も自分の使えるものになっているか確認します。昔の電話番号や、もう使っていないメールアドレスが残っていると、困ったときに確認コードを受け取れません。</p>
+
+      <p>守りを強くする作業で、自分が締め出されてしまわないよう、戻れる道もあわせて確かめておきましょう。</p>
+
+      <h2>設定や再設定の手続きは、公式の入口から</h2>
+
+      <p>もう一つ、同期元まわりで気をつけたいのが、手続きを装った誘導です。「アカウントを確認してください」「パスキーを設定し直してください」といったメールやメッセージが来ても、そこに書かれたリンクから進むのではなく、普段使っている公式アプリや公式サイトを自分で開いて確認します。</p>
+
+      <p>同期元のアカウントは鍵束の置き場所ですから、そこへの入口を他人に案内されないことが大切です。確認コードを聞かれたり、承認を求められたりしたら、まず立ち止まって、自分が始めた手続きかどうかを確かめてください。</p>
+
+      <h2>パスキーを設定したあとこそ、土台を見る</h2>
+
+      <p>パスキーは、ログインを強くする仕組みです。そのうえで、同期元のアカウントのパスワード、2段階認証、サインインしている端末、復旧用の連絡先。この4つが整っていれば、鍵束の置き場所も守れていることになります。</p>
+
+      <p>年末年始にスマホを触る時間があれば、パスキーを作ったサービスの数ではなく、その土台を1つ確認してみてください。怖がりすぎず、油断しない。パスキーを守るのは、同期元のアカウントです。</p>
+
+      <p class="source">出典：<br>
+      <a href="https://support.apple.com/ja-jp/109016" target="_blank" rel="noopener noreferrer">Apple サポート「iCloudキーチェーンを設定する」</a><br>
+      <a href="https://support.apple.com/ja-jp/guide/iphone/iphd709a3c46/18.0/ios/18.0" target="_blank" rel="noopener noreferrer">Apple サポート「iPhoneでApple Accountの2ファクタ認証を使用する」</a><br>
+      <a href="https://support.google.com/accounts/answer/6197437?hl=JA" target="_blank" rel="noopener noreferrer">Google アカウント ヘルプ「複数のデバイス間でパスワードとパスキーを使用する」</a><br>
+      <a href="https://support.google.com/accounts/answer/185839?hl=ja&amp;co=GENIE.Platform=Android" target="_blank" rel="noopener noreferrer">Google アカウント ヘルプ「2 段階認証プロセスを有効にする」</a></p>
+    </article>
+
+    <section class="related">
+      <h2>この記事に関連する本</h2>
+
+      <div class="book">
+        <img src="../images/book4.jpeg" alt="「パスキー」って何？と思ったらまず読む本" loading="lazy">
+        <div>
+          <h3><a href="../books/passkey.html">「パスキー」って何？と思ったらまず読む本</a></h3>
+          <p>不正ログインとフィッシングに強い、新しいログインのしくみと始め方。</p>
+          <span class="badge">Kindle+読み放題対象</span><br>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B0HP7Z44CB" target="_blank" rel="noopener noreferrer" onclick="trackAmazonClick('book4','「パスキー」って何？と思ったらまず読む本')">読み放題で読む（Amazon）</a>
+        </div>
+      </div>
+
+      <div class="book">
+        <img src="../images/book11.jpeg" alt="パスワードを使い回しているあなたが、まず読む本" loading="lazy">
+        <div>
+          <h3><a href="../books/password.html">パスワードを使い回しているあなたが、まず読む本</a></h3>
+          <p>全部変えなくていい。大事な順に直す、30分のパスワード整理。</p>
+          <span class="badge">Kindle+読み放題対象</span><br>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B0HQ3PVF55" target="_blank" rel="noopener noreferrer" onclick="trackAmazonClick('book11','パスワードを使い回しているあなたが、まず読む本')">読み放題で読む（Amazon）</a>
+        </div>
+      </div>
+    </section>
+
+    <a class="back" href="../index.html#column">コラム一覧へ戻る</a>
+  </main>
+
+  <footer><p>&copy; Kadofuku Books　<a href="../privacy.html" style="text-decoration:underline;text-underline-offset:3px">プライバシーポリシー</a></p></footer>
+</body>
+</html>
